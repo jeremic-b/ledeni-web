@@ -1,0 +1,8 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tooling / preview config
+.claude/
+node_modules/

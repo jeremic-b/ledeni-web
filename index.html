@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="sr" data-lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1628" />
+  <title>Ledomanija — Ludilo od leda · Najjeftiniji led na Novom Beogradu</title>
+  <meta name="description" content="Ledomanija — najjeftiniji led na Novom Beogradu. Dostava blok po blok za ~20 minuta. Akcija: Leto stiže. Ludilo od leda." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ledomanija — Ludilo od leda" />
+  <meta property="og:description" content="Najjeftiniji led na Novom Beogradu. Leto stiže." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sr_RS" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Favicon (inline snowflake) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%237DD3FC' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='6' width='21' height='21' rx='5.5'/%3E%3Cpath d='M16 11.2v10.6'/%3E%3Cpath d='M16 11.2c-1.4-1.5-3.9-1.1-4.6.7-1.9-.2-2.9 2-1.7 3.4-1 1.3-.1 3 1.5 3.2.3 1.6 2.2 2.3 3.4 1.1'/%3E%3Cpath d='M16 11.2c1.4-1.5 3.9-1.1 4.6.7 1.9-.2 2.9 2 1.7 3.4 1 1.3.1 3-1.5 3.2-.3 1.6-2.2 2.3-3.4 1.1'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Grain / noise overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__mark">
+        <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.5" y="6" width="21" height="21" rx="5.5" />
+          <path d="M9 11.5a4 4 0 0 1 3-2.6" opacity=".55" />
+          <path d="M16 11.2v10.6" />
+          <path d="M16 11.2c-1.4-1.5-3.9-1.1-4.6.7-1.9-.2-2.9 2-1.7 3.4-1 1.3-.1 3 1.5 3.2.3 1.6 2.2 2.3 3.4 1.1" />
+          <path d="M16 11.2c1.4-1.5 3.9-1.1 4.6.7 1.9-.2 2.9 2 1.7 3.4 1 1.3.1 3-1.5 3.2-.3 1.6-2.2 2.3-3.4 1.1" />
+        </svg>
+      </div>
+      <div class="loader__word" data-i18n="loader.word">LEDOMANIJA</div>
+      <div class="loader__count"><span id="loaderPct">0</span><span>%</span></div>
+    </div>
+  </div>
+
+  <!-- Announcement / campaign top bar -->
+  <div class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span class="topbar__label" data-i18n="topbar.label">AKCIJA · LETO STIŽE</span>
+      <span class="topbar__sep" aria-hidden="true">—</span>
+      <span class="topbar__count">
+        <span data-i18n="topbar.in">Leto stiže za</span>
+        <strong id="cd-d">00</strong><span data-i18n="cd.d">d</span>
+        <strong id="cd-h">00</strong><span data-i18n="cd.h">h</span>
+        <strong id="cd-m">00</strong><span data-i18n="cd.m">m</span>
+        <strong id="cd-s">00</strong><span data-i18n="cd.s">s</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" data-cursor="" aria-label="Ledomanija">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.5" y="6" width="21" height="21" rx="5.5" />
+          <path d="M9 11.5a4 4 0 0 1 3-2.6" opacity=".55" />
+          <path d="M16 11.2v10.6" />
+          <path d="M16 11.2c-1.4-1.5-3.9-1.1-4.6.7-1.9-.2-2.9 2-1.7 3.4-1 1.3-.1 3 1.5 3.2.3 1.6 2.2 2.3 3.4 1.1" />
+          <path d="M16 11.2c1.4-1.5 3.9-1.1 4.6.7 1.9-.2 2.9 2 1.7 3.4 1 1.3.1 3-1.5 3.2-.3 1.6-2.2 2.3-3.4 1.1" />
+        </svg>
+      </span>
+      <span class="nav__word">Ledomanija</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#akcija" data-i18n="nav.akcija">Akcija</a>
+      <a href="#zasto" data-i18n="nav.zasto">Zašto mi</a>
+      <a href="#pokrivenost" data-i18n="nav.pokrivenost">Pokrivenost</a>
+      <a href="#proizvodi" data-i18n="nav.proizvodi">Proizvodi</a>
+    </nav>
+
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Jezik / Language">
+        <button class="lang__btn is-active" data-lang-btn="sr" type="button">Lat</button>
+        <button class="lang__btn" data-lang-btn="cir" type="button">Ћир</button>
+        <button class="lang__btn" data-lang-btn="en" type="button">EN</button>
+      </div>
+      <a href="tel:+38164000000" class="nav__call magnetic" data-cursor="Pozovi" aria-label="064-000 000">
+        <span class="nav__call-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.1 1.3a11 11 0 0 0 5 5L15 16l4 1.6V21a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
+        </span>
+        <span class="nav__call-txt"><span class="nav__call-lbl" data-i18n="cta.callnow">Pozovi</span><span class="nav__call-num">064-000 000</span></span>
+      </a>
+      <button class="nav__burger" id="burger" type="button" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#akcija" data-i18n="nav.akcija">Akcija</a>
+    <a href="#zasto" data-i18n="nav.zasto">Zašto mi</a>
+    <a href="#pokrivenost" data-i18n="nav.pokrivenost">Pokrivenost</a>
+    <a href="#proizvodi" data-i18n="nav.proizvodi">Proizvodi</a>
+    <a href="tel:+38164000000" class="mobile-menu__call">
+      <span data-i18n="cta.callnow">Pozovi</span>
+      <strong>064-000 000</strong>
+    </a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="ice"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">
+          <span class="dotline" aria-hidden="true"></span>NOVI BEOGRAD · NAJJEFTINIJI LED
+        </p>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in" data-i18n="hero.t1">Ludilo</span></span>
+          <span class="line"><span class="line__in" data-i18n="hero.t2">od leda</span></span>
+        </h1>
+
+        <p class="hero__sub reveal" data-i18n="hero.sub">
+          Najjeftiniji led na Novom Beogradu. Bez konkurencije. Dostavljamo blok po blok.
+        </p>
+
+        <div class="hero__cta reveal">
+          <a href="#poruci" class="btn btn--solid magnetic" data-cursor="" data-i18n="hero.cta1">Poruči led</a>
+          <a href="#akcija" class="btn btn--ghost magnetic" data-cursor="" data-i18n="hero.cta2">Pogledaj akciju</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat reveal">
+            <span class="stat__num" data-count="40" data-prefix="−" data-suffix="%">−40%</span>
+            <span class="stat__lbl" data-i18n="hero.s1">jeftinije od proseka</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num" data-count="20" data-suffix="min">20min</span>
+            <span class="stat__lbl" data-i18n="hero.s2">prosečna dostava</span>
+          </div>
+          <div class="stat reveal">
+            <span class="stat__num" data-count="47" data-suffix="">47</span>
+            <span class="stat__lbl" data-i18n="hero.s3">blokova pokriveno</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#akcija" class="hero__scroll" data-i18n-attr="aria-label:hero.scroll" aria-label="Skroluj">
+        <span class="hero__scroll-txt" data-i18n="hero.scroll">Skroluj</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Marquee band -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Ludilo od leda</span><span class="marquee__star">✳</span>
+        <span data-i18n="mq.summer">Leto stiže</span><span class="marquee__star">✳</span>
+        <span>Ludilo od leda</span><span class="marquee__star">✳</span>
+        <span data-i18n="mq.cheapest">Najjeftiniji led</span><span class="marquee__star">✳</span>
+      </div>
+    </div>
+
+    <!-- ============ CAMPAIGN: SUMMER IS COMING ============ -->
+    <section class="section camp" id="akcija">
+      <div class="container">
+        <header class="sec-head">
+          <span class="eyebrow" data-i18n="camp.eyebrow">01 — Akcija</span>
+        </header>
+
+        <h2 class="camp__title display-xl">
+          <span class="line"><span class="line__in" data-i18n="camp.t1">Leto</span></span>
+          <span class="line"><span class="line__in line__in--out" data-i18n="camp.t2">stiže</span></span>
+        </h2>
+
+        <div class="camp__grid">
+          <p class="camp__lead reveal" data-i18n="camp.lead">
+            Temperature rastu. Naše cene padaju. Pokrećemo najveću letnju akciju na
+            Novom Beogradu — led po ceni koja se ne odbija.
+          </p>
+          <ul class="camp__list">
+            <li class="reveal"><span class="camp__k">01</span><span data-i18n="camp.p1">Fiksne akcijske cene celog leta — bez skrivenih troškova.</span></li>
+            <li class="reveal"><span class="camp__k">02</span><span data-i18n="camp.p2">Besplatna dostava na Novom Beogradu iznad 10 kg.</span></li>
+            <li class="reveal"><span class="camp__k">03</span><span data-i18n="camp.p3">Količinski popusti za kafiće, restorane i žurke.</span></li>
+          </ul>
+        </div>
+
+        <div class="thermo reveal" aria-hidden="true">
+          <div class="thermo__label"><span data-i18n="camp.heat">Toplotni talas</span></div>
+          <div class="thermo__track"><span class="thermo__fill" id="thermoFill"></span></div>
+          <div class="thermo__scale"><span>18°</span><span>28°</span><span>38°</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="section why" id="zasto">
+      <div class="container">
+        <header class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow" data-i18n="why.eyebrow">02 — Zašto mi</span>
+            <h2 class="display-l reveal" data-i18n="why.title">Najjeftiniji led. Tačka.</h2>
+          </div>
+          <p class="sec-head__note reveal" data-i18n="why.note">
+            Ne prodajemo priču. Prodajemo led — po ceni koju niko na Novom Beogradu ne može da prati.
+          </p>
+        </header>
+
+        <div class="cards">
+          <article class="card glass reveal" data-cursor="">
+            <span class="card__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M7 5h7.5a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h8"/></svg>
+            </span>
+            <h3 data-i18n="why.c1t">Cena bez premca</h3>
+            <p data-i18n="why.c1d">Do 40% ispod tržišnog proseka. Garantovano najniža cena leda na Novom Beogradu.</p>
+          </article>
+
+          <article class="card glass reveal" data-cursor="">
+            <span class="card__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <h3 data-i18n="why.c2t">Rođeni na Novom Beogradu</h3>
+            <p data-i18n="why.c2d">Lokalni smo. Znamo svaki blok, svaki kafić i svaku žurku — i stižemo brže od svih.</p>
+          </article>
+
+          <article class="card glass reveal" data-cursor="">
+            <span class="card__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            </span>
+            <h3 data-i18n="why.c3t">Dostava za 20 minuta</h3>
+            <p data-i18n="why.c3d">Svež led na tvojim vratima dok je još savršeno hladan. Prosečno 20 minuta po bloku.</p>
+          </article>
+        </div>
+
+        <!-- Price comparison -->
+        <div class="compare reveal">
+          <div class="compare__head">
+            <span class="eyebrow" data-i18n="compare.eyebrow">Cena · din/kg</span>
+            <h3 data-i18n="compare.title">Uporedi i sam.</h3>
+          </div>
+          <div class="compare__rows">
+            <div class="cmp">
+              <span class="cmp__name" data-i18n="compare.market">Tržišni prosek</span>
+              <div class="cmp__bar"><span class="cmp__fill cmp__fill--market" data-w="100"></span></div>
+              <span class="cmp__val"><span data-count="120">120</span> din</span>
+            </div>
+            <div class="cmp cmp--us">
+              <span class="cmp__name">Ledomanija</span>
+              <div class="cmp__bar"><span class="cmp__fill cmp__fill--us" data-w="60"></span></div>
+              <span class="cmp__val"><span data-count="72">72</span> din</span>
+            </div>
+          </div>
+          <p class="compare__foot" data-i18n="compare.foot">* Prosečna maloprodajna cena kockica leda, Novi Beograd, leto 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COVERAGE / TAKEOVER MAP ============ -->
+    <section class="section cover" id="pokrivenost">
+      <div class="container">
+        <header class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow" data-i18n="cov.eyebrow">03 — Pokrivenost</span>
+            <h2 class="display-l reveal" data-i18n="cov.title">Preuzimamo Novi Beograd</h2>
+          </div>
+          <p class="sec-head__note reveal" data-i18n="cov.note">
+            Blok po blok. Pomeri kursor preko mreže — svaki upaljeni blok je već u dometu naše dostave.
+          </p>
+        </header>
+
+        <div class="map">
+          <div class="map__grid" id="mapGrid" data-cursor="" aria-label="Mapa blokova Novog Beograda"></div>
+
+          <aside class="map__panel glass">
+            <div class="map__stat">
+              <span class="map__num"><span data-count="47">47</span></span>
+              <span class="map__lbl" data-i18n="cov.blocks">pokrivenih blokova</span>
+            </div>
+            <div class="map__meter">
+              <div class="map__meter-head">
+                <span data-i18n="cov.readout">Pokrivenost</span>
+                <span><span id="covPct">0</span>%</span>
+              </div>
+              <div class="map__meter-track"><span class="map__meter-fill" id="covFill"></span></div>
+            </div>
+            <div class="map__legend">
+              <span><i class="dot dot--on"></i><span data-i18n="cov.l1">Aktivna dostava</span></span>
+              <span><i class="dot dot--hub"></i><span data-i18n="cov.l2">Ledomanija hub</span></span>
+            </div>
+            <p class="map__hint" id="mapHint" data-i18n="cov.hint">Pređi preko bloka za detalje.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTS ============ -->
+    <section class="section prod" id="proizvodi">
+      <div class="container">
+        <header class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow" data-i18n="prod.eyebrow">04 — Proizvodi</span>
+            <h2 class="display-l reveal" data-i18n="prod.title">Izaberi svoj led</h2>
+          </div>
+          <p class="sec-head__note reveal" data-i18n="prod.note">
+            Količinski popusti za kafiće, restorane i događaje. Pitaj nas za ponudu.
+          </p>
+        </header>
+
+        <div class="prod__grid" id="prodGrid">
+          <article class="prod__card glass reveal" data-cursor="">
+            <span class="prod__tag" data-i18n="prod.t1tag">Najtraženije</span>
+            <div class="prod__ice prod__ice--cubes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <h3 data-i18n="prod.t1">Kockice leda</h3>
+            <p data-i18n="prod.d1">Kristalno bistre kockice za pića, kafiće i restorane.</p>
+            <div class="prod__price"><span class="prod__from" data-i18n="prod.from">od</span><strong>72</strong><span data-i18n="prod.unit">din/kg</span></div>
+          </article>
+
+          <article class="prod__card glass reveal" data-cursor="">
+            <span class="prod__tag prod__tag--ghost" data-i18n="prod.t2tag">Za koktele</span>
+            <div class="prod__ice prod__ice--crushed" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <h3 data-i18n="prod.t2">Drobljeni led</h3>
+            <p data-i18n="prod.d2">Sitno drobljen za koktele, frapee i izloge ribarnica.</p>
+            <div class="prod__price"><span class="prod__from" data-i18n="prod.from">od</span><strong>78</strong><span data-i18n="prod.unit">din/kg</span></div>
+          </article>
+
+          <article class="prod__card glass reveal" data-cursor="">
+            <span class="prod__tag prod__tag--ghost" data-i18n="prod.t3tag">Najpovoljnije</span>
+            <div class="prod__ice prod__ice--block" aria-hidden="true"><span></span></div>
+            <h3 data-i18n="prod.t3">Blokovi leda</h3>
+            <p data-i18n="prod.d3">Veliki blokovi za transport, ribarnice i dugo hlađenje.</p>
+            <div class="prod__price"><span class="prod__from" data-i18n="prod.from">od</span><strong>65</strong><span data-i18n="prod.unit">din/kg</span></div>
+          </article>
+
+          <article class="prod__card glass reveal" data-cursor="">
+            <span class="prod__tag prod__tag--hot" data-i18n="prod.t4tag">Za događaje</span>
+            <div class="prod__ice prod__ice--dry" aria-hidden="true"><span></span><span class="smoke"></span></div>
+            <h3 data-i18n="prod.t4">Suvi led</h3>
+            <p data-i18n="prod.d4">Dimni efekti, hlađenje i transport. Dostupno na poziv.</p>
+            <div class="prod__price"><span class="prod__from" data-i18n="prod.from">od</span><strong>390</strong><span data-i18n="prod.unit">din/kg</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER / CONTACT-FIRST ============ -->
+    <section class="section order" id="poruci">
+      <div class="container">
+        <header class="sec-head sec-head--split">
+          <div>
+            <span class="eyebrow" data-i18n="order.eyebrow">05 — Poruči</span>
+            <h2 class="display-l reveal" data-i18n="order.title">Led je na jedan poziv</h2>
+          </div>
+          <p class="sec-head__note reveal" data-i18n="order.lead">
+            Bez formulara i čekanja. Pozovi ili piši na Viber/WhatsApp — led stiže na tvoj blok za ~20 minuta.
+          </p>
+        </header>
+
+        <div class="contact">
+          <!-- PRIMARY: phone-first -->
+          <div class="contact__main glass reveal">
+            <span class="contact__k" data-i18n="order.callnow">Pozovi odmah</span>
+            <a class="contact__num" href="tel:+38164000000" data-cursor="Pozovi" aria-label="064 000 000">064&#8202;-&#8202;000&nbsp;000</a>
+
+            <div class="contact__actions">
+              <a class="cbtn cbtn--call magnetic" href="tel:+38164000000" data-cursor="">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.1 1.3a11 11 0 0 0 5 5L15 16l4 1.6V21a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
+                <span data-i18n="cta.call">Pozovi</span>
+              </a>
+              <a class="cbtn cbtn--viber magnetic" href="viber://chat?number=%2B38164000000" data-cursor="">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c4.4 0 7 2.4 7 6.6 0 4.1-2.6 6.6-7 6.6-.5 0-1 0-1.5-.1L6.5 19v-3.2C4.6 14.5 3.5 12.5 3.5 9.8c0-4.2 4.1-6.6 8.5-6.6Z"/><path d="M9.2 7.6c.3 0 .9.8 1.2 1.5.2.5-.4.8-.6 1 .5 1 1.3 1.6 2.3 2.1.2-.2.5-.8 1-.6.7.3 1.5.9 1.5 1.2 0 .9-1.2 1.5-2 1.4-2.1-.4-4.8-3-5.1-5.1-.1-.6.5-1.5 1.7-1.5Z"/></svg>
+                <span>Viber</span>
+              </a>
+              <a class="cbtn cbtn--wa magnetic" href="https://wa.me/38164000000" target="_blank" rel="noopener" data-cursor="">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.5-1.3A9 9 0 1 0 12 3Z"/><path d="M8.6 8c.3 0 .6.7.9 1.4.2.5 0 .8-.3 1.1-.2.3-.3.5-.1.8.5 1 1.4 1.8 2.5 2.2.4.2.6.1.8-.2.3-.4.6-.8.9-.6.9.4 1.5.7 1.5 1 0 .9-1.1 1.6-1.9 1.5-2.3-.3-5.3-3.3-5.6-5.6-.1-.7.5-1.9 1.6-1.9Z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
+            <p class="contact__hours">
+              <span data-i18n="order.hours">Svaki dan, 07—23h · Novi Beograd</span>
+              <a href="mailto:info@ledomanija.rs">info@ledomanija.rs</a>
+            </p>
+          </div>
+
+          <!-- SECONDARY: details form -->
+          <div class="contact__form glass reveal">
+            <span class="contact__form-k" data-i18n="order.formtitle">Ili pošalji detalje porudžbine</span>
+            <form id="orderForm" novalidate>
+              <div class="field">
+                <label for="f-name" data-i18n="order.name">Ime</label>
+                <input id="f-name" name="name" type="text" required data-i18n-attr="placeholder:order.name_ph" placeholder="Tvoje ime" />
+              </div>
+              <div class="field field--row">
+                <div>
+                  <label for="f-phone" data-i18n="order.phone">Telefon</label>
+                  <input id="f-phone" name="phone" type="tel" required data-i18n-attr="placeholder:order.phone_ph" placeholder="06x xxx xxxx" />
+                </div>
+                <div>
+                  <label for="f-block" data-i18n="order.block">Blok / adresa</label>
+                  <input id="f-block" name="block" type="text" required data-i18n-attr="placeholder:order.block_ph" placeholder="npr. Blok 45" />
+                </div>
+              </div>
+              <div class="field field--row">
+                <div>
+                  <label for="f-prod" data-i18n="order.prod">Proizvod</label>
+                  <select id="f-prod" name="product">
+                    <option data-i18n="prod.t1">Kockice leda</option>
+                    <option data-i18n="prod.t2">Drobljeni led</option>
+                    <option data-i18n="prod.t3">Blokovi leda</option>
+                    <option data-i18n="prod.t4">Suvi led</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="f-qty" data-i18n="order.qty">Količina (kg)</label>
+                  <input id="f-qty" name="qty" type="number" min="1" value="10" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn--ghost btn--full magnetic" data-cursor="">
+                <span data-i18n="order.submit">Pošalji upit</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="order__fineprint" data-i18n="order.fine">Otvara mejl sa popunjenom porudžbinom.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky mobile contact bar -->
+  <nav class="callbar" id="callbar" aria-label="Brzi kontakt">
+    <a class="callbar__btn callbar__btn--call" href="tel:+38164000000">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.1 1.3a11 11 0 0 0 5 5L15 16l4 1.6V21a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
+      <span data-i18n="cta.call">Pozovi</span>
+    </a>
+    <a class="callbar__btn callbar__btn--viber" href="viber://chat?number=%2B38164000000">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c4.4 0 7 2.4 7 6.6 0 4.1-2.6 6.6-7 6.6-.5 0-1 0-1.5-.1L6.5 19v-3.2C4.6 14.5 3.5 12.5 3.5 9.8c0-4.2 4.1-6.6 8.5-6.6Z"/><path d="M9.2 7.6c.3 0 .9.8 1.2 1.5.2.5-.4.8-.6 1 .5 1 1.3 1.6 2.3 2.1.2-.2.5-.8 1-.6.7.3 1.5.9 1.5 1.2 0 .9-1.2 1.5-2 1.4-2.1-.4-4.8-3-5.1-5.1-.1-.6.5-1.5 1.7-1.5Z"/></svg>
+      <span>Viber</span>
+    </a>
+    <a class="callbar__btn callbar__btn--wa" href="https://wa.me/38164000000" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.5-1.3A9 9 0 1 0 12 3Z"/><path d="M8.6 8c.3 0 .6.7.9 1.4.2.5 0 .8-.3 1.1-.2.3-.3.5-.1.8.5 1 1.4 1.8 2.5 2.2.4.2.6.1.8-.2.3-.4.6-.8.9-.6.9.4 1.5.7 1.5 1 0 .9-1.1 1.6-1.9 1.5-2.3-.3-5.3-3.3-5.6-5.6-.1-.7.5-1.9 1.6-1.9Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__big">
+        <span class="line"><span class="line__in" data-i18n="footer.big">Ludilo od leda</span></span>
+      </div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="nav__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="6" width="21" height="21" rx="5.5"/><path d="M16 11.2v10.6"/><path d="M16 11.2c-1.4-1.5-3.9-1.1-4.6.7-1.9-.2-2.9 2-1.7 3.4-1 1.3-.1 3 1.5 3.2.3 1.6 2.2 2.3 3.4 1.1"/><path d="M16 11.2c1.4-1.5 3.9-1.1 4.6.7 1.9-.2 2.9 2 1.7 3.4 1 1.3.1 3-1.5 3.2-.3 1.6-2.2 2.3-3.4 1.1"/></svg>
+          </span>
+          <p data-i18n="footer.tag">Najjeftiniji led na Novom Beogradu. Dostava blok po blok.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <span class="footer__h" data-i18n="footer.nav">Navigacija</span>
+          <a href="#akcija" data-i18n="nav.akcija">Akcija</a>
+          <a href="#zasto" data-i18n="nav.zasto">Zašto mi</a>
+          <a href="#pokrivenost" data-i18n="nav.pokrivenost">Pokrivenost</a>
+          <a href="#proizvodi" data-i18n="nav.proizvodi">Proizvodi</a>
+        </nav>
+
+        <div class="footer__col">
+          <span class="footer__h" data-i18n="footer.contact">Kontakt</span>
+          <a href="tel:+38164000000" class="footer__phone">064-000 000</a>
+          <a href="viber://chat?number=%2B38164000000">Viber</a>
+          <a href="https://wa.me/38164000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:info@ledomanija.rs">info@ledomanija.rs</a>
+          <span data-i18n="footer.area">Novi Beograd · 07—23h</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Ledomanija. <span data-i18n="footer.rights">Sva prava zadržana.</span></span>
+        <span class="footer__made" data-i18n="footer.made">Dizajnirano na ledu. ❄</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/ice.js"></script>
+</body>
+</html>
